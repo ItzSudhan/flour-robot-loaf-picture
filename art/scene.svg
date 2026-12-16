@@ -239,9 +239,11 @@
   <!-- hands + the BOARD + the LOAF (tilting, sliding right) -->
   <g transform="translate(0 -70) rotate(7 512 440)">
     <!-- board -->
-    <rect x="350" y="430" width="330" height="26" rx="10" fill="url(#wood)" stroke="#7A4A26" stroke-width="3"/>
-    <rect x="312" y="436" width="40" height="14" rx="7" fill="#C98A52" stroke="#7A4A26" stroke-width="3"/>
-    <path d="M370 437 H650" stroke="#F2C48C" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+    <path d="M352 432 L300 434 C284 434, 276 444, 276 452 C276 462, 284 470, 300 470 L352 468 Z" fill="url(#wood)" stroke="#7A4A26" stroke-width="3"/>
+    <circle cx="300" cy="452" r="7" fill="#F4D9B0" stroke="#7A4A26" stroke-width="3"/>
+    <rect x="346" y="428" width="338" height="42" rx="12" fill="url(#wood)" stroke="#7A4A26" stroke-width="3"/>
+    <path d="M366 436 H660" stroke="#F2C48C" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+    <path d="M380 452 C440 448, 520 456, 600 450 M420 461 C480 458, 560 463, 640 459" fill="none" stroke="#9A5E32" stroke-width="2" opacity="0.6"/>
     <!-- the loaf: a proud dome on the left, a big slumping lobe oozing off the right edge -->
     <ellipse cx="520" cy="430" rx="160" ry="10" fill="#5A3418" opacity="0.4" filter="url(#soft4)"/>
     <path d="M392 434 C372 380, 388 300, 452 286 C506 276, 546 304, 566 336 C600 334, 664 350, 704 384 C740 414, 744 462, 716 478 C692 492, 660 480, 648 456 C640 444, 620 436, 600 434 Z" fill="url(#crust)" stroke="#6A3412" stroke-width="3" stroke-linejoin="round"/>
@@ -257,6 +259,9 @@
       <ellipse cx="440" cy="384" rx="20" ry="8"/><ellipse cx="500" cy="300" rx="18" ry="6"/><ellipse cx="640" cy="404" rx="16" ry="6"/>
       <circle cx="470" cy="404" r="4"/><circle cx="520" cy="380" r="3"/><circle cx="560" cy="404" r="4"/><circle cx="690" cy="430" r="4"/>
     </g>
+    <!-- classic floured sourdough top -->
+    <path d="M396 352 C398 316, 420 294, 452 288 C496 280, 530 296, 552 320 C520 300, 470 296, 436 312 C414 322, 402 336, 396 352 Z" fill="#FFFFFF" opacity="0.55"/>
+    <path d="M590 344 C630 346, 676 362, 704 390 C680 374, 640 360, 596 356 Z" fill="#FFFFFF" opacity="0.45"/>
     <!-- highlight -->
     <path d="M408 384 C406 346, 422 316, 450 304" fill="none" stroke="#FCE1B0" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
     <path d="M610 350 C640 352, 670 364, 690 380" fill="none" stroke="#F3C485" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
@@ -284,12 +289,19 @@
   </g>
 
   <!-- the flour cloud still settling around the robot -->
-  <g fill="#FFFFFF" filter="url(#soft)" opacity="0.7">
-    <use href="#cloud" transform="translate(320 740) scale(1.3)"/>
-    <use href="#cloud" transform="translate(690 760) scale(1.1)"/>
-    <use href="#cloud" transform="translate(330 600) scale(0.8)"/>
-    <use href="#cloud" transform="translate(250 790) scale(1.3)"/>
-    <use href="#cloud" transform="translate(512 420) scale(0.9)"/>
+  <g fill="#FFFFFF" filter="url(#soft)" opacity="0.8">
+    <use href="#cloud" transform="translate(320 750) scale(1.5)"/>
+    <use href="#cloud" transform="translate(700 770) scale(1.3)"/>
+    <use href="#cloud" transform="translate(320 610) scale(0.9)"/>
+    <use href="#cloud" transform="translate(220 790) scale(1.5)"/>
+    <use href="#cloud" transform="translate(420 800) scale(1.0)"/>
+    <use href="#cloud" transform="translate(610 806) scale(0.9)"/>
+  </g>
+  <!-- a few crisper puffs so the cloud reads -->
+  <g fill="#FFFFFF" filter="url(#soft4)" opacity="0.95">
+    <use href="#cloud" transform="translate(300 772) scale(0.75)"/>
+    <use href="#cloud" transform="translate(720 790) scale(0.6)"/>
+    <use href="#cloud" transform="translate(338 650) scale(0.4)"/>
   </g>
   <g fill="#FFFFFF" opacity="0.9">
     <circle cx="340" cy="640" r="4"/><circle cx="320" cy="680" r="3"/><circle cx="700" cy="640" r="4"/><circle cx="720" cy="700" r="3"/>

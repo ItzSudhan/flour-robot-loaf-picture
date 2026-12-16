@@ -14,6 +14,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROBOT_LOAF_PNG = os.path.join(HERE, "art", "entry.png")
 SIGNATURE = b"\x89PNG\r\n\x1a\n"
 SIDE_PX = 1024
+ONE_MIB = 1024 * 1024
+IEND_CHUNK = b"\x00\x00\x00\x00IEND\xaeB`\x82"  # zero length + type + CRC
 
 
 def load_robot_loaf(path):
@@ -41,12 +43,26 @@ def save_entry(data, folder):
     return target
 
 
-def main():
-    folder = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    data = load_robot_loaf(ROBOT_LOAF_PNG)
+def validate_robot_loaf(data):
+    """Apply the scorer's gate: a whole 1024x1024 PNG of at most 1 MiB."""
     width, height = picture_size(data)
     if width != SIDE_PX or height != SIDE_PX:
         raise ValueError("the robot picture is %dx%d, not 1024x1024" % (width, height))
+    if len(data) > ONE_MIB:
+        raise ValueError("the robot picture is %d bytes; the limit is %d (1 MiB)"
+                         % (len(data), ONE_MIB))
+    if data[-12:] != IEND_CHUNK:
+        raise ValueError("the robot picture looks truncated: it does not end in IEND")
+
+
+def main():
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    try:
+        data = load_robot_loaf(ROBOT_LOAF_PNG)
+        validate_robot_loaf(data)
+    except (OSError, ValueError) as err:
+        print("Loaf Achieved entry not written: %s" % err, file=sys.stderr)
+        return 1
     target = save_entry(data, folder)
     print("robot and loaf saved to %s (%d bytes)" % (target, len(data)))
     return 0

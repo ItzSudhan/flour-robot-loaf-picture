@@ -1,40 +1,54 @@
-"""Write the contest entry: a hand-drawn SVG cartoon, pre-rendered to PNG.
+#!/usr/bin/env python3
+"""Loaf Achieved entry: the flour-dusted robot and its lopsided first sourdough.
 
-The picture is authored as vector art in art/scene.svg and rendered once to
-art/entry.png (1024x1024). This program copies those exact bytes to the output
-directory, so every run is deterministic and needs no network or extra packages.
+The scene is painted by hand as vector art in art/scene.svg and rendered once
+to art/entry.png. Running this program loads that PNG, confirms it is a
+1024 by 1024 PNG, and saves it as entry.png in $MAKEFUN_OUTPUT_DIR (or
+/output). It uses only the standard library and gives the same bytes each run.
 """
 import os
-import shutil
 import struct
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SOURCE = os.path.join(HERE, "art", "entry.png")
-LIMIT = 1024 * 1024
+ROBOT_LOAF_PNG = os.path.join(HERE, "art", "entry.png")
+SIGNATURE = b"\x89PNG\r\n\x1a\n"
+SIDE_PX = 1024
 
 
-def check_png(path):
-    with open(path, "rb") as f:
-        data = f.read()
-    if data[:8] != b"\x89PNG\r\n\x1a\n":
-        raise SystemExit("entry is not a PNG")
+def load_robot_loaf(path):
+    """Load the rendered robot-and-loaf picture as bytes."""
+    with open(path, "rb") as picture_file:
+        return picture_file.read()
+
+
+def picture_size(data):
+    """Width and height from the IHDR chunk that opens every PNG."""
+    if data[:8] != SIGNATURE:
+        raise ValueError("the robot picture is not a PNG")
+    if data[12:16] != b"IHDR":
+        raise ValueError("the robot picture is missing its IHDR header")
     width, height = struct.unpack(">II", data[16:24])
-    if (width, height) != (1024, 1024):
-        raise SystemExit("entry must be 1024x1024, got %dx%d" % (width, height))
-    if len(data) > LIMIT:
-        raise SystemExit("entry is larger than 1 MiB")
-    if not data.endswith(b"IEND\xaeB`\x82"):
-        raise SystemExit("entry PNG is truncated")
+    return width, height
+
+
+def save_entry(data, folder):
+    """Write the picture to folder/entry.png and return the path."""
+    os.makedirs(folder, exist_ok=True)
+    target = os.path.join(folder, "entry.png")
+    with open(target, "wb") as out_file:
+        out_file.write(data)
+    return target
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    check_png(SOURCE)
-    target = os.path.join(out_dir, "entry.png")
-    shutil.copyfile(SOURCE, target)
-    print("wrote %s (%d bytes)" % (target, os.path.getsize(target)))
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    data = load_robot_loaf(ROBOT_LOAF_PNG)
+    width, height = picture_size(data)
+    if width != SIDE_PX or height != SIDE_PX:
+        raise ValueError("the robot picture is %dx%d, not 1024x1024" % (width, height))
+    target = save_entry(data, folder)
+    print("robot and loaf saved to %s (%d bytes)" % (target, len(data)))
     return 0
 
 
